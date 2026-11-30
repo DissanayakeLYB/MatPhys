@@ -12,6 +12,18 @@ double calculateKineticEnergy(Particle* pointer) {
     return 0.5 * pointer->mass * pointer->velocity * pointer->velocity;    
 };
 
+double totalKineticEnergy(Particle* particles, int count) {
+    
+    double total = 0;
+
+    for ( int i = 0; i < count; i++) {
+        total += calculateKineticEnergy(&particles[i]);
+    }
+
+    return total;
+
+};
+
 double calculateFinalVelocity(Particle* pointer, double dt) {
     
     double acceleration = pointer->force / pointer->mass;
@@ -23,11 +35,22 @@ double calculateFinalVelocity(Particle* pointer, double dt) {
 int main() {
 
     Particle p1;
-    p1.mass = 2.0;
-    p1.velocity = 3.0;
-    p1.force = 4.0;
+    p1.mass = 1.0;
+    p1.velocity = 2.0;
 
-    cout << "initial velocity = " << p1.velocity << " m/s\n";
-    cout << "final velocity   = " << calculateFinalVelocity( &p1, 0.5 ) << " m/s\n";
+    Particle p2;
+    p2.mass = 2.0;
+    p2.velocity = 1.0;
+
+    Particle p3;
+    p3.mass = 3.0;
+    p3.velocity = 3.0;
+
+    Particle particles[3] = { p1, p2, p3 };
+
+    int count = sizeof(particles)/sizeof(particles[0]);
+
+    cout << totalKineticEnergy( particles, count ) << " J\n";
+
     return 0;
 }
