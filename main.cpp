@@ -89,7 +89,7 @@ int main() {
     cin >> particleCount;
 
     if (particleCount <= 0) {
-        cout << "There should be atleast one particle to continue." << endl;
+        cout << "ERROR: PARTICLE COUNT SHOULD BE ATLEAST 1 \n";
         return 0;
     };
 
@@ -99,19 +99,24 @@ int main() {
         
         // input particle's mass
         cout << "Mass of particle " << i+1 << " = ";
-        cin >> particles[i].mass;
+        cin >> particles->mass;
+
+        if ( particles->mass <= 0 ) {
+            cout << "ERROR: PARTICLE MASS SHOULD BE POSITIVE \n";
+            return 0;
+        };
 
         // input particle's initial velocity
         cout << "Initial velocity of particle " << i+1 << " = ";
-        cin >> particles[i].velocity;
+        cin >> particles->velocity;
 
         // input particle's force
         cout << "Force on particle " << i+1 << " = ";
-        cin >> particles[i].force;
+        cin >> particles->force;
 
         // input particle's position
         cout << "Position of particle " << i+1 << " = ";
-        cin >> particles[i].position;
+        cin >> particles->position;
 
         cout << "\n";
     };
@@ -121,10 +126,10 @@ int main() {
     for ( int i = 0; i < particleCount; i++ ) {
         
         // input particle's initial velocity
-        cout << "Final velocity of particle" << i+1 << " = " << particles[i].velocity << "\n";
+        cout << "Final velocity of particle" << i+1 << " = " << particles->velocity << "\n";
 
         // input particle's position
-        cout << "Final position of particle " << i+1 << " = " << particles[i].position << "\n";
+        cout << "Final position of particle " << i+1 << " = " << particles->position << "\n";
 
         cout << "\n";
 
