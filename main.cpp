@@ -6,6 +6,7 @@ struct Particle {
     double mass;        // kg
     double velocity;    // m/s
     double force;       // N
+    double position;    // m
 };
 
 double calculateKineticEnergy(Particle* pointer) {
@@ -17,7 +18,7 @@ double totalKineticEnergy(Particle* particles, int count) {
     double total = 0;
 
     for ( int i = 0; i < count; i++) {
-        total += calculateKineticEnergy(&particles[i]);
+        total += calculateKineticEnergy(particles++);
     }
 
     return total;
@@ -31,26 +32,107 @@ double calculateFinalVelocity(Particle* pointer, double dt) {
     return pointer->velocity; 
 };
 
+double calculateTotalMomentum(Particle* particlesPointer, int count) {
+    
+    double outputMomentum = 0;
+
+    for (int i = 0; i < count; i++) {
+        outputMomentum += (particlesPointer->mass)*(particlesPointer->velocity);
+        particlesPointer++;
+    };
+
+    return outputMomentum;
+
+};
+
+double calculateCentreOfMass(const Particle* particles, int count) {
+    
+    double totalMass = 0;
+    double massTimesPosition = 0;
+
+    for ( int i = 0; i < count; i++ ) {
+        
+        totalMass += particles->mass;
+        massTimesPosition += particles->mass * particles->position;
+        
+        particles++;
+
+    };
+
+    return massTimesPosition / totalMass;
+
+};
+
+
+void advanceParticles(Particle* particles, int count, double dt) {
+    
+    for (int i = 0; i < count; i++) {
+        
+        double acceleration = particles->force / particles->mass;
+
+        particles->velocity += acceleration * dt;
+
+        particles->position += particles->velocity * dt;
+
+        particles++;
+
+    }; 
+
+};
+
 
 int main() {
 
-    Particle p1;
-    p1.mass = 1.0;
-    p1.velocity = 2.0;
+    int particleCount;
+    
+    cout << "No. of particles = ";
+    cin >> particleCount;
 
-    Particle p2;
-    p2.mass = 2.0;
-    p2.velocity = 1.0;
+    if (particleCount <= 0) {
+        cout << "There should be atleast one particle to continue." << endl;
+        return 0;
+    };
 
-    Particle p3;
-    p3.mass = 3.0;
-    p3.velocity = 3.0;
+    Particle* particles = new Particle[particleCount];
 
-    Particle particles[3] = { p1, p2, p3 };
+    for ( int i = 0; i < particleCount; i++ ) {
+        
+        // input particle's mass
+        cout << "Mass of particle " << i+1 << " = ";
+        cin >> particles[i].mass;
 
-    int count = sizeof(particles)/sizeof(particles[0]);
+        // input particle's initial velocity
+        cout << "Initial velocity of particle " << i+1 << " = ";
+        cin >> particles[i].velocity;
 
-    cout << totalKineticEnergy( particles, count ) << " J\n";
+        // input particle's force
+        cout << "Force on particle " << i+1 << " = ";
+        cin >> particles[i].force;
+
+        // input particle's position
+        cout << "Position of particle " << i+1 << " = ";
+        cin >> particles[i].position;
+
+        cout << "\n";
+    };
+
+    advanceParticles(particles, particleCount, 0.5);
+
+    for ( int i = 0; i < particleCount; i++ ) {
+        
+        // input particle's initial velocity
+        cout << "Final velocity of particle" << i+1 << " = " << particles[i].velocity << "\n";
+
+        // input particle's position
+        cout << "Final position of particle " << i+1 << " = " << particles[i].position << "\n";
+
+        cout << "\n";
+
+    };
+
+    delete[] particles;
+
+    particles = nullptr;
 
     return 0;
 }
